@@ -1,0 +1,14 @@
+{
+  "name": "typescript-tic-tac-toe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A cleanly structured Tic-Tac-Toe game written in TypeScript with a modern UI.",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "start": "npx http-server . -c-1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

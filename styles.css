@@ -1,0 +1,323 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+  color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  padding: 24px;
+}
+
+.ttt-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  background: radial-gradient(circle at top left, #111827, #020617 55%);
+  border-radius: 24px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(148, 163, 184, 0.12);
+  padding: 24px 24px 28px;
+  backdrop-filter: blur(12px);
+}
+
+.ttt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ttt-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ttt-title {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ttt-title-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(129, 140, 248, 0.4));
+  color: #e5e7eb;
+  border: 1px solid rgba(191, 219, 254, 0.5);
+}
+
+.ttt-subtitle {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.ttt-score-card {
+  min-width: 130px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle at top, rgba(17, 24, 39, 0.9), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+.ttt-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.ttt-score-pill--x {
+  color: #f97316;
+}
+
+.ttt-score-pill--o {
+  color: #38bdf8;
+}
+
+.ttt-score-label {
+  opacity: 0.7;
+}
+
+.ttt-score-value {
+  font-weight: 600;
+}
+
+.ttt-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ttt-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(75, 85, 99, 0.8);
+}
+
+.ttt-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.ttt-status-dot--playing {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+}
+
+.ttt-status-dot--won {
+  background: #a855f7;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3);
+}
+
+.ttt-status-dot--draw {
+  background: #e5e7eb;
+  box-shadow: 0 0 0 4px rgba(156, 163, 175, 0.3);
+}
+
+.ttt-status-text {
+  font-weight: 500;
+}
+
+.ttt-status-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.ttt-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ttt-button {
+  border: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.ttt-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.ttt-button-primary {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  box-shadow:
+    0 12px 30px rgba(37, 99, 235, 0.5),
+    0 0 0 1px rgba(191, 219, 254, 0.3);
+}
+
+.ttt-button-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 40px rgba(37, 99, 235, 0.7),
+    0 0 0 1px rgba(219, 234, 254, 0.5);
+}
+
+.ttt-button-ghost {
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  border: 1px solid rgba(75, 85, 99, 0.8);
+}
+
+.ttt-button-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(148, 163, 184, 1);
+  background: rgba(15, 23, 42, 1);
+}
+
+.ttt-board {
+  margin-top: 12px;
+  margin-bottom: 16px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ttt-cell {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: radial-gradient(circle at top left, rgba(31, 41, 55, 0.85), rgba(15, 23, 42, 0.95));
+  box-shadow:
+    inset 0 0 0 1px rgba(15, 23, 42, 0.7),
+    0 18px 35px rgba(15, 23, 42, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
+  font-size: clamp(40px, 8vw, 52px);
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.ttt-cell:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 1px rgba(31, 41, 55, 0.7),
+    0 24px 45px rgba(15, 23, 42, 1);
+  border-color: rgba(148, 163, 184, 0.9);
+}
+
+.ttt-cell--x {
+  color: #fb923c;
+  text-shadow: 0 0 18px rgba(251, 146, 60, 0.7);
+}
+
+.ttt-cell--o {
+  color: #38bdf8;
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+}
+
+.ttt-cell--empty {
+  color: rgba(75, 85, 99, 0.7);
+  font-size: 20px;
+}
+
+.ttt-cell--disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.ttt-cell--winning {
+  border-color: rgba(233, 213, 255, 1);
+  box-shadow:
+    0 0 30px rgba(192, 132, 252, 0.9),
+    0 0 0 1px rgba(233, 213, 255, 1);
+  background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.9), rgba(76, 29, 149, 0.95));
+}
+
+.ttt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.ttt-footer a {
+  color: #bfdbfe;
+  text-decoration: none;
+}
+
+.ttt-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .ttt-shell {
+    padding: 18px 18px 20px;
+    border-radius: 20px;
+  }
+
+  .ttt-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ttt-score-card {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+}
+
