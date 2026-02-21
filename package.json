@@ -4,7 +4,7 @@
   "private": true,
   "description": "A cleanly structured Tic-Tac-Toe game written in TypeScript with a modern UI.",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && mkdir -p public && cp index.html styles.css public/ && cp -r dist public/",
     "build:watch": "tsc --watch",
     "start": "npx http-server . -c-1"
   },
