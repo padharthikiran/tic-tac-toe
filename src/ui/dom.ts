@@ -1,5 +1,5 @@
-import { Game } from "../game/game";
-import type { GameSnapshot } from "../game/types";
+import { Game } from "../game/game.js";
+import type { GameSnapshot } from "../game/types.js";
 
 interface ScoreState {
   X: number;
@@ -22,11 +22,6 @@ export function initGameUI(root: HTMLElement): void {
   const title = document.createElement("div");
   title.className = "ttt-title";
   title.innerHTML = `<span>Tic‑Tac‑Toe</span>`;
-
-  const badge = document.createElement("span");
-  badge.className = "ttt-title-badge";
-  badge.textContent = "TypeScript • 3x3";
-  title.appendChild(badge);
 
   const subtitle = document.createElement("div");
   subtitle.className = "ttt-subtitle";
@@ -103,6 +98,10 @@ export function initGameUI(root: HTMLElement): void {
   statusRow.appendChild(statusChip);
   statusRow.appendChild(actionRow);
 
+  const winnerCallout = document.createElement("div");
+  winnerCallout.className = "ttt-winner-callout";
+  winnerCallout.setAttribute("aria-live", "polite");
+
   const boardEl = document.createElement("div");
   boardEl.className = "ttt-board";
 
@@ -129,13 +128,14 @@ export function initGameUI(root: HTMLElement): void {
   footerLeft.textContent = "First to 3 wins? Keep score above.";
 
   const footerRight = document.createElement("div");
-  footerRight.textContent = "Made with TypeScript.";
+  footerRight.textContent = "Made with \u2764\uFE0F";
 
   footer.appendChild(footerLeft);
   footer.appendChild(footerRight);
 
   shell.appendChild(header);
   shell.appendChild(statusRow);
+  shell.appendChild(winnerCallout);
   shell.appendChild(boardEl);
   shell.appendChild(footer);
 
@@ -190,14 +190,19 @@ export function initGameUI(root: HTMLElement): void {
       statusDot.classList.add("ttt-status-dot--playing");
       statusText.textContent = `${snapshot.currentPlayer}'s turn`;
       statusSub.textContent = "Tap a square to place your mark.";
-    } else if (snapshot.status === "won") {
+      winnerCallout.classList.remove("ttt-winner-callout--visible", "ttt-winner-callout--x", "ttt-winner-callout--o");
+    } else if (snapshot.status === "won" && snapshot.winner) {
       statusDot.classList.add("ttt-status-dot--won");
       statusText.textContent = `${snapshot.winner} wins!`;
       statusSub.textContent = "Hit “New match” to keep the streak going.";
+      winnerCallout.textContent = `${snapshot.winner} wins!`;
+      winnerCallout.classList.add("ttt-winner-callout--visible", `ttt-winner-callout--${snapshot.winner.toLowerCase()}`);
+      winnerCallout.classList.remove(snapshot.winner === "X" ? "ttt-winner-callout--o" : "ttt-winner-callout--x");
     } else {
       statusDot.classList.add("ttt-status-dot--draw");
       statusText.textContent = "It's a draw.";
       statusSub.textContent = "Smart game. Try another round.";
+      winnerCallout.classList.remove("ttt-winner-callout--visible", "ttt-winner-callout--x", "ttt-winner-callout--o");
     }
   }
 

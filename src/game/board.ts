@@ -1,4 +1,4 @@
-import type { BoardState, CellValue, Player } from "./types";
+import type { BoardState, CellValue, Player } from "./types.js";
 
 const WINNING_LINES: number[][] = [
   // rows

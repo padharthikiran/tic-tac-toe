@@ -1,4 +1,4 @@
-import { initGameUI } from "./ui/dom";
+import { initGameUI } from "./ui/dom.js";
 
 function bootstrap(): void {
   const root = document.getElementById("app");

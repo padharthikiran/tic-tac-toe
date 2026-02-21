@@ -1,5 +1,5 @@
-import { calculateWinner, createEmptyBoard, isBoardFull } from "./board";
-import type { BoardState, GameSnapshot, GameStatus, Player } from "./types";
+import { calculateWinner, createEmptyBoard, isBoardFull } from "./board.js";
+import type { BoardState, GameSnapshot, GameStatus, Player } from "./types.js";
 
 export class Game {
   private board: BoardState;

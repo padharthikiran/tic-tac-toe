@@ -283,6 +283,79 @@ body {
     0 0 30px rgba(192, 132, 252, 0.9),
     0 0 0 1px rgba(233, 213, 255, 1);
   background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.9), rgba(76, 29, 149, 0.95));
+  overflow: visible;
+}
+
+/* Slash through winning cells */
+.ttt-cell--winning::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140%;
+  height: 4px;
+  margin-left: -70%;
+  margin-top: -2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  border-radius: 2px;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+  animation: ttt-slash-in 0.35s ease-out forwards;
+}
+
+@keyframes ttt-slash-in {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-45deg) scaleX(1);
+  }
+}
+
+/* Winner callout banner */
+.ttt-winner-callout {
+  display: none;
+  margin-bottom: 12px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  animation: ttt-winner-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ttt-winner-callout--visible {
+  display: block;
+}
+
+.ttt-winner-callout--x {
+  color: #fb923c;
+  background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(234, 88, 12, 0.2));
+  border: 1px solid rgba(251, 146, 60, 0.6);
+  text-shadow: 0 0 24px rgba(251, 146, 60, 0.8);
+  box-shadow: 0 0 40px rgba(251, 146, 60, 0.3);
+}
+
+.ttt-winner-callout--o {
+  color: #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(2, 132, 199, 0.2));
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  text-shadow: 0 0 24px rgba(56, 189, 248, 0.8);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+}
+
+@keyframes ttt-winner-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .ttt-footer {
